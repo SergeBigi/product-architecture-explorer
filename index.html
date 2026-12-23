@@ -5,6 +5,49 @@
 .label,.tag{background:var(--c);color:white;display:grid;align-content:center;text-align:center;border-radius:8px;padding:.65em;font-weight:700}.tag{padding:.2em;font-size:.95em}.label b{font-size:2.25em;margin-bottom:.1em}.tag,.digital{background:var(--t);color:var(--c)}.systems,.extras{display:flex;background:white;border-radius:0 8px 8px 0;margin-right:.8em;flex-wrap:wrap}.group{flex:var(--size);min-width:min(100%,calc(var(--size)*6.5em));padding:.55em .3em}.group+.group{border-left:1px solid #edf2f6}h3{font-size:.76em;text-transform:uppercase;display:flex;align-items:center;gap:.8em;color:var(--c);margin:.1em .45em .35em;text-align:center;justify-content:center}h3:before,h3:after{content:'';flex:1;background:var(--t);height:2px}.items{display:grid;grid-template-columns:repeat(var(--size),minmax(0,1fr))}.tile{display:flex;flex-direction:column;align-items:center;gap:.13em;padding:.1em .12em .25em;min-width:0}.tile span{max-width:100%}.pic{display:block;width:7.9em;max-width:100%;aspect-ratio:1;background:url(products.webp) var(--pos) / 500% 500% no-repeat}.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.7em,1fr));font-size:.86em;padding:.3em}.extras .pic{width:5.25em}.tile em{display:block;font-style:normal;font-weight:400;color:#4b6175;font-size:.95em}.digital{grid-column:3;grid-row:1/3;display:flex;flex-direction:column;padding:.65em;gap:.45em;border-radius:8px}.digital .tile{color:#102d48;flex:1;flex-direction:row;text-align:left;gap:.65em;padding:.4em;font-size:1.1em}.digital .pic{width:31%;max-width:4.7em;flex:none}.digital strong{display:block;color:var(--c);font-size:.85em;margin:.2em 0}.digital em{font-size:.79em}
 section{margin:2em auto;max-width:620px;background:white;padding:2em;border-radius:16px;text-align:center}aside,summary{padding:1em;border-radius:8px;background:#123654;color:white;font-weight:600}summary{cursor:pointer;background:#e1f3fc;color:#076994}hr{width:2px;height:16px;border:none;margin:auto;background:#adc7d6}main p,section{font-size:16px}section p{font-size:14px}section .pic{margin:auto}section h1{font-size:1.7em}
 @media(max-width:980px){body{padding:16px;font-size:14px}.band{display:block;background:white;border-radius:10px;overflow:hidden;margin-bottom:16px}.label{display:flex;align-items:center;gap:1em;border-radius:0;padding:8px 16px}.label b{font-size:1.6em}.tag{border-radius:0}.systems,.extras{margin:0;display:block}.group{padding:12px 4px;min-width:0}.items,.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,50%),1fr));row-gap:10px}.extras{padding:8px 0;grid-template-columns:repeat(auto-fit,minmax(min(108px,50%),1fr))}.tile{min-height:44px}.pic{width:6.7em}.digital{border-radius:0}.digital .pic{max-width:70px}.tag{padding:10px}h3{font-size:.85em}.digital .tile{padding:6px}header h1{font-size:2em}header small{font-size:.74em}nav{width:100%;flex-wrap:nowrap}nav>*{min-height:44px}input[type=search]{width:0;flex:1;font-size:16px}footer{line-height:1.55}}
+body:has(.sos) header{display:none}
+.sos{--navy:#082e56;--green:#327908;--purple:#74229c;background:white;padding:1.2%;border-radius:14px;color:#0c2141}
+.sosbar,.legend{display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:12px;flex-wrap:wrap}
+.sosbar button,.sos dialog button{padding:10px 16px;background:#063f70;color:white}
+.sos h2{font-size:clamp(23px,2.7vw,46px);margin:8px 0 2px;letter-spacing:-.03em}
+.sub{font-size:clamp(14px,1.7vw,30px);color:#51637b;margin-bottom:12px}
+.pan{overflow:auto;container-type:inline-size}
+.diagram{position:relative;aspect-ratio:1280/600;font-size:.81cqw}
+.big .diagram{width:max(1550px,140%);font-size:max(12.55px,1.134cqw)}
+.node,.port,.wires{position:absolute}
+.node{border:.1em solid #28547b;border-radius:.9em;display:flex;align-items:center;justify-content:center;gap:.8em;padding:.6em;background:linear-gradient(white,#edf4fc);line-height:1.18}
+.node svg{width:3.3em;flex:none;color:#105785}
+.node b{font-size:1.19em}
+.node span{display:block;margin-top:.18em}
+.node em{color:#ad252f;font-style:normal;font-weight:600}
+.zone{align-items:flex-start;justify-content:flex-start;background:white;border:.14em dashed #445774;border-radius:1.6em;font-size:1.1em;padding:.5em 1.15em}
+.device{background:#f9fbfe}
+.workstation{border-style:solid;border-radius:.85em;justify-content:center}
+.stack{flex-direction:column;text-align:center;gap:.46em}
+.stack svg{width:3em;height:3em}
+.banner{background:#004479;color:white;font-size:1.17em;border-radius:.55em}
+.actor{border:none;background:none}
+.blue{background:linear-gradient(#f7fcff,#d8ecff);border-color:#3584bd}
+.green{background:linear-gradient(#fcfff8,#eafad6);border-color:var(--green)}
+.purple{background:linear-gradient(#fefaff,#f1defb);border-color:var(--purple)}
+.green svg{color:var(--green)}.purple svg{color:var(--purple)}
+.wires{inset:0;width:100%;height:100%;pointer-events:none}
+.port{border:.12em solid currentColor;border-radius:50%;font-size:1.17em;line-height:1;background:white;box-shadow:0 .12em .3em #1232}
+.port.long{border-radius:.5em;font-size:.97em;line-height:1.1;background:#f7fbff}
+.port:hover,.port:focus-visible{background:#fff3c3;transform:scale(1.09)}
+.legend{justify-content:flex-start;font-size:13px;border-bottom:1px solid #d6e2eb;padding:12px 0}
+.sos h4{font-size:18px;margin:20px 0 10px}
+.iflist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:8px}
+.iflist button{border:1px solid #ccdeee;padding:12px 28px 12px 12px;font-size:14px;text-align:left;color:#084b7c;position:relative}
+.iflist button:after{content:'›';position:absolute;right:10px;top:30%;font-size:20px}
+.iflist span{display:block;font-size:12px;font-weight:400;margin-top:4px;color:#47627d}
+.sos dialog{padding:24px;width:min(440px,92vw);border:0;border-radius:18px;color:#112e4f;font-size:15px;line-height:1.45}
+.sos dialog::backdrop{background:#08234288}
+.sos dialog button{float:right;font-size:22px;line-height:24px;margin-left:10px}
+.sos dialog h2{font-size:1.55em;margin:12px 0}
+.sos dialog strong{display:block;background:#edf5fc;padding:12px;border-radius:8px;font-size:14px}
+.sos dialog p{margin-bottom:0}
+@media(max-width:900px){.sos{padding:10px}.sosbar button{min-height:44px}.pan{border:1px solid #cde0f0;border-radius:6px}.legend{font-size:12px}}
 </style>
 <header><div><small>FRESENIUS MEDICAL CARE &nbsp;/&nbsp; SYSTEMS ENGINEERING</small><h1>Product portfolio</h1></div><nav><input type=search placeholder="Produkte suchen" aria-label="Produkte suchen" id=search><button onclick="picker.click()">Excel laden</button><input hidden type=file id=picker accept=".xlsx"></nav></header>
 <main id=app></main><footer><span>Unabhängiger Prototyp · KI-Illustrationen · Produktzuordnungen nach Vorlage, fachlich ungeprüft</span><a href="Produkte.xlsx" download>Excel herunterladen</a></footer><small id=statusLine role=status></small> <button hidden id=resume>Automatik aktivieren</button>
@@ -45,12 +88,118 @@ function render(){
  if(!selected){cards();return}
  let [name,area,group,sub,note,code]=selected
  app.innerHTML='<p><a href="#">← Produktportfolio</a></p><section>'+picture(code)+'<h1>'+esc(name)+'</h1><p>'+esc([area,group,sub,note].filter(Boolean).join(' · '))+'</p><b>SoS-Architektur</b><div id="detail"></div></section>'
- const box=$('detail')
- if(!demo(name)||group==='Accessories'){box.innerHTML='<p>Noch keine Systeme oder Interfaces hinterlegt.</p>';return}
- box.innerHTML='<p>Interaktive Funktionsskizze der Peritonealdialyse. Die Schnittstellen sind Beispiele und keine bestätigte SILENCIA-Spezifikation.</p>'
- const nodes=['Dialyselösung','Einweg-Schlauchsystem','SILENCIA · Cycler','Bedienoberfläche']
- const edges=[['IF-01 · Flüssigkeitsweg','Beutel und Schlauchsystem bilden den Zugang zur Dialyselösung.'],['IF-02 · Mechanische Kopplung','Der Cycler wirkt auf das Einwegsystem ein und steuert den Flüssigkeitstransport.'],['IF-03 · Bedienung und Anzeige','Die Oberfläche zeigt den Systemzustand an und nimmt Eingaben entgegen.']]
- box.innerHTML+=nodes.map((n,i)=>'<aside>'+n+'</aside>'+(edges[i]?'<hr><details><summary>'+edges[i][0]+'</summary><p>'+edges[i][1]+'</p></details><hr>':'')).join('')
+ if(!demo(name)||area!=='PD'||group!=='APD Cyclers'){$('detail').innerHTML='<p>Noch keine Systeme oder Interfaces hinterlegt.</p>';return}
+ showSoS()
+}
+const silenciaLinks=[
+ ['SW Installation I/F','Cycler SW Image','Cycler Software','Flash / Update'],
+ ['Key Management I/F','Ready Cypher','Encrypted eMMC','DEK Provisioning'],
+ ['UI I/F','Patient / HCP','Cycler Software','Password Entry'],
+ ['Patient Card I/F','Cycler Software','Patient Card','Read / Write'],
+ ['Ethernet Service I/F','Encrypted SysLog Files','Service PC','Encrypted SysLogs download'],
+ ['Approved Public Keys','Ready Cypher','CI / SW Build Toolchain','Key Metadata'],
+ ['Authorized key operation','Ready Cypher','LDM','SysLog decryption'],
+ ['eMMC access','Cycler Software','Encrypted eMMC','Read / Write'],
+ ['SysLog access','Cycler Software','Encrypted SysLog Files','Logging / Export'],
+ ['Card reader','Patient Card','Patient Card Reader','Read / Write'],
+ ['MSA connection','Patient Card Reader','MSA','Read / Write'],
+ ['Sync Tool','Service Software','Sync Tool','Transfer to LDM'],
+ ['SysLog upload','Sync Tool','LDM','Encrypted SysLogs'],
+ ['Incident review','LDM','Complaint & Incident Management','Log analysis'],
+ ['PMS','Complaint & Incident Management','Sustaining','Complaint investigation'],
+ ['Development','SW Developer','CI / SW Build Toolchain','Software build'],
+ ['Build output','CI / SW Build Toolchain','Cycler SW Image','Signed image'],
+ ['Service access','Service Technician','Service PC','Device access']
+]
+function showSoS(){
+const icons={
+ person:'<circle cx="16" cy="8" r="6"/><path d="M3 30Q3 16 16 16T29 30Z"/>',
+ pc:'<rect x="4" y="4" width="24" height="18" rx="2"/><path d="M1 26H31L28 29H4Z M13 10L10 13L13 16M19 10L22 13L19 16"/>',
+ server:'<rect x="2" y="3" width="28" height="7" rx="2"/><rect x="2" y="13" width="28" height="7" rx="2"/><rect x="2" y="23" width="28" height="7" rx="2"/><path d="M24 6h2M24 16h2M24 26h2"/>',
+ key:'<circle cx="8" cy="15" r="6"/><path stroke-width="4" d="M14 15H31M22 15V20M28 15V19"/>',
+ file:'<path d="M6 2H19L27 10V30H6ZM19 2V10H27M10 15H22M10 20H22M10 25H19"/>',
+ lock:'<rect x="5" y="13" width="22" height="17" rx="3"/><path d="M10 13V8a6 6 0 0 1 12 0V13M16 19V24"/>',
+ card:'<rect x="1" y="6" width="30" height="20" rx="3"/><rect x="6" y="12" width="7" height="8" rx="1"/><path d="M17 15H26M17 19H22"/>',
+ db:'<ellipse cx="16" cy="6" rx="13" ry="4"/><path d="M3 6V25C3 31 29 31 29 25V6M3 15C3 21 29 21 29 15"/>',
+ chart:'<path d="M1 29H31M4 28V18H10V28M13 28V11H19V28M22 28V4H28V28"/>'
+}
+const icon=k=>'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">'+icons[k]+'</svg>'
+const pos=(x,y,w,h)=>'left:'+x/12.8+'%;top:'+y/6+'%;width:'+w/12.8+'%;height:'+h/6+'%'
+let blocks='',arrows='',labels=''
+function block(x,y,w,h,title,lines='',k='',type=''){
+blocks+='<div class="node '+type+'" style="'+pos(x,y,w,h)+'">'+(k?icon(k):'')+'<div><b>'+title+'</b>'+lines.split('|').filter(Boolean).map(s=>'<span>'+s+'</span>').join('')+'</div></div>'
+}
+function link(i,d,x,y,w,h,both=false,color='navy',label=''){
+arrows+='<path data-if="'+i+'" style="pointer-events:stroke;cursor:pointer" stroke="transparent" stroke-width="15" d="'+d+'"/><path d="'+d+'" stroke="var(--'+color+')" marker-end="url(#'+color+')" '+(both?'marker-start="url(#'+color+')"':'')+'/>'
+labels+='<button class="port '+(label?'long':'')+'" data-if="'+i+'" style="'+pos(x,y,w,h)+';color:var(--'+color+')" aria-label="'+silenciaLinks[i][0]+'">'+(label||'+')+'</button>'
+}
+block(6,5,610,137,'SW Development Environment','','','zone')
+block(625,5,649,137,'Digital Infrastructure (FMC)','','','zone')
+block(6,230,1268,247,'Therapy Provisioning / Medical Workflow','','','zone')
+block(6,486,1268,108,'Technical Service / Post-Market Surveillance','','','zone')
+block(263,263,500,206,'','','','zone device')
+block(327,270,375,27,'Offline PD Cycler / Silencia','','','banner')
+block(21,46,132,74,'SW Developer','','person','actor')
+block(207,38,245,86,'CI / SW Build Toolchain','Integrate approved public keys|Build and sign Cycler SW image','pc')
+block(635,38,329,94,'Ready Cypher','Key provider / Public Key Infrastructure|<em>Private key · secure, not distributed</em>|Public keys · delivered to build','server','blue')
+block(1086,38,174,94,'LDM','Log Data Management','server')
+block(207,153,276,68,'Cycler SW Image','Application, configuration, public keys|No private keys or generic eMMC DEK','file')
+block(580,164,335,48,'Protected Device Key Provisioning','Device-specific DEK · e.g. i.MX93 hardware','key','green')
+block(18,273,158,78,'Patient','Passworteingabe am Cycler','person','actor')
+block(18,378,158,80,'HCP','Healthcare Professional|Konfiguriert Therapien','person','actor')
+block(296,304,157,153,'Device Application / Cycler Software','Therapy control|Data processing|Patient card (R/W)|Logging and export','pc','stack')
+block(491,304,250,74,'Encrypted eMMC · Data at Rest','Patient, therapy and configuration data|Transparent read / write|Device key · i.MX93','db','green')
+block(491,390,250,67,'Encrypted SysLog Files','Diagnostic and system logs|Public key encryption|Service export','lock','purple')
+block(829,286,112,123,'Patient Card','Data carrier|Encrypted treatments and prescriptions','card','blue stack')
+block(976,298,74,98,'Patient Card Reader','','card','stack')
+block(1083,276,179,156,'MSA (POL / Kinexus)','<em>Password entry as on Cycler</em>|Read / write patient card|Edit treatments and prescriptions','pc','stack')
+block(20,514,157,65,'Service Technician','','person','actor')
+block(274,510,310,75,'Service PC','','','zone workstation')
+block(281,535,133,43,'Service Software','Device access','pc','blue')
+block(449,535,128,43,'Sync Tool','Transfer to LDM','server','blue')
+block(665,513,210,70,'LDM','Authorized decryption via Ready Cypher|Secure log storage','server')
+block(911,513,155,70,'Complaint & Incident Management','','chart','purple')
+block(1104,509,161,78,'Sustaining (PMS)','SysLog analysis|Complaint investigation','person','actor')
+link(0,'M397 221V263',411,226,137,32,false,'navy','SW Installation I/F<br>Flash / Update')
+link(1,'M750 132V164M580 188V263',593,226,147,32,false,'green','Key Management I/F<br>DEK Provisioning')
+link(2,'M176 309H194V362H296M176 413H194V362H296',207,342,83,42,false,'navy','UI I/F<br>Password Entry')
+link(3,'M741 347H829',751,327,68,40,true,'navy','Patient<br>Card I/F')
+link(4,'M741 425H850V498H505V510',757,413,142,26,false,'purple','Ethernet Service I/F')
+link(5,'M635 86H452',461,40,149,36,false,'navy','Approved Public Keys<br>Key Metadata')
+link(6,'M964 86H1086',969,26,112,50,true,'navy','Authorized key<br>operation /<br>SysLog decryption')
+link(7,'M453 340H491',461,329,22,22,true,'green')
+link(8,'M453 425H491',461,414,22,22,true,'purple')
+link(9,'M941 347H976',948,336,21,22,true)
+link(10,'M1050 347H1083',1056,336,21,22,true)
+link(11,'M414 556H449',421,545,21,22,true)
+link(12,'M584 555H665',588,511,73,34,false,'purple','Encrypted<br>SysLogs upload')
+link(13,'M875 550H911',882,539,22,22)
+link(14,'M1066 550H1104',1074,539,22,22)
+link(15,'M153 86H207',169,75,22,22)
+link(16,'M326 124V153',316,128,20,20)
+link(17,'M177 550H274',215,539,22,22)
+const defs=['navy','green','purple'].map(c=>'<marker id="'+c+'" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto-start-reverse"><path d="M0 0L5 2.5L0 5Z" fill="var(--'+c+')"/></marker>').join('')
+app.innerHTML=`<div class="sos"><div class="sosbar"><a href="#">← Produktportfolio</a><button id="zoom">Vergrößern +</button></div>
+<h2>System of Systems – Data at Rest Encryption</h2><div class="sub">Silencia PD Cycler &nbsp; | &nbsp; Conceptual Architecture &nbsp; | &nbsp; Offline Device</div>
+<div class="pan"><div class="diagram">${blocks}<svg class="wires" viewBox="0 0 1280 600"><defs>${defs}</defs><g stroke-width="1.8" fill="none">${arrows}</g></svg>${labels}</div></div>
+<div class="legend"><span>↔ Lesen / Schreiben</span><span>→ Datenfluss</span><span style="color:var(--green)">● Geräteschlüssel / eMMC</span><span style="color:var(--purple)">● SysLogs</span><span style="color:#07649e">● Patient Card</span></div>
+<h4>Interfaces &amp; Datenflüsse</h4><div class="iflist">${silenciaLinks.map(([name,from,to],i)=>'<button data-if="'+i+'"><b>'+name+'</b><span>'+from+' · '+to+'</span></button>').join('')}</div>
+<dialog id="info" aria-labelledby="iftitle"><form method="dialog"><button aria-label="Schließen" autofocus>×</button></form><small></small><h2 id="iftitle"></h2><strong></strong><p></p></dialog></div>`
+const pan=app.querySelector('.pan'),dialog=$('info')
+function zoom(big){pan.classList.toggle('big',big);$('zoom').textContent=big?'Gesamtansicht −':'Vergrößern +';pan.scrollLeft=big?Math.max(0,610-pan.clientWidth/2):0}
+$('zoom').onclick=()=>zoom(!pan.classList.contains('big'))
+if(innerWidth<900)$('zoom').textContent='Vergrößern +'
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+app.querySelector('.sos').onclick=e=>{
+ let b=e.target.closest('[data-if]')
+ if(!b)return
+ let [name,from,to,kind,description]=silenciaLinks[b.dataset.if]
+ dialog.querySelector('small').textContent='SILENCIA  /  '+kind
+ $('iftitle').textContent=name
+ dialog.querySelector('strong').textContent=from+([3,5,7,8,9,10,11].includes(+b.dataset.if)?' ↔ ':' → ')+to
+ dialog.querySelector('p').textContent=description||'Die detaillierte Beschreibung dieser Verbindung wird noch ergänzt.'
+ dialog.showModal()
+}
 }
 onhashchange=()=>{render();scrollTo(0,0)}
 function parse(buf){
