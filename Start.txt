@@ -1,0 +1,11 @@
+Product & Architecture Explorer
+
+Auf dem iPhone die Seite über eine Webadresse in Safari öffnen. Die Vorschau der Dateien-App kann JavaScript blockieren.
+
+Für automatisches Aktualisieren den entpackten Ordner auf einem internen Webserver bereitstellen. Zum Test im vertrauenswürdigen WLAN auf einem Rechner mit Python 3 im Explorer-Ordner ausführen
+python3 -m http.server 8765
+In Safari http://IP-DES-RECHNERS:8765/ öffnen und den Platzhalter durch die lokale IP ersetzen. Alle Geräte mit Zugriff können die Dateien lesen. Mit Strg+C beenden.
+
+Im ersten Blatt ab Zeile 7 in B einen eindeutigen Produktnamen und optional in C den Bereich eintragen. Produkte.xlsx am Server speichern. Die sichtbare Seite prüft alle zehn Sekunden auf Änderungen. Silencia ist über den Namen mit der Beispielarchitektur verknüpft.
+
+Am Desktop kann index.html direkt geöffnet werden. Dann startet die Seite mit eingebauten Beispielen. Über Excel laden die Datei nach jeder Änderung erneut auswählen. Der Import bleibt im Browser und pausiert die automatische Aktualisierung bis zum Neuladen.
