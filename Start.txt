@@ -1,11 +1,12 @@
 Product & Architecture Explorer
 
-Auf dem iPhone die Seite über eine Webadresse in Safari öffnen. Die Vorschau der Dateien-App kann JavaScript blockieren.
+Auf dem iPhone die veröffentlichte Seite in Safari öffnen
+https://sergebigi.github.io/product-architecture-explorer/
 
-Für automatisches Aktualisieren den entpackten Ordner auf einem internen Webserver bereitstellen. Zum Test im vertrauenswürdigen WLAN auf einem Rechner mit Python 3 im Explorer-Ordner ausführen
-python3 -m http.server 8765
-In Safari http://IP-DES-RECHNERS:8765/ öffnen und den Platzhalter durch die lokale IP ersetzen. Alle Geräte mit Zugriff können die Dateien lesen. Mit Strg+C beenden.
+SILENCIA in der Gruppe APD Cyclers antippen. Die Beschriftungen an den Pfeilen öffnen die Interface-Details. Ein Systemblock führt direkt zur hinterlegten Seite.
 
-Im ersten Blatt ab Zeile 7 in B einen eindeutigen Produktnamen und optional in C den Bereich eintragen. Produkte.xlsx am Server speichern. Die sichtbare Seite prüft alle zehn Sekunden auf Änderungen. Silencia ist über den Namen mit der Beispielarchitektur verknüpft.
+In Produkte.xlsx im Blatt Systeme ab Zeile 7 in Spalte D „External Link“ den gewünschten Link als Text eintragen. Beide LDM-Blöcke verwenden D10. Die System-IDs in Spalte B beibehalten. Weitere Informationen in README.md.
 
-Am Desktop kann index.html direkt geöffnet werden. Dann startet die Seite mit eingebauten Beispielen. Über Excel laden die Datei nach jeder Änderung erneut auswählen. Der Import bleibt im Browser und pausiert die automatische Aktualisierung bis zum Neuladen.
+Für die Nutzung am Desktop das gesamte ZIP entpacken und alle Dateien im gleichen Ordner belassen. Beim direkten Öffnen von index.html die Arbeitsmappe über „Excel laden“ auswählen. Die iOS-Dateivorschau kann JavaScript blockieren.
+
+Für automatisches Aktualisieren den Ordner auf einem Webserver bereitstellen. Auf GitHub Pages ist der Inhalt einschließlich aller Excel-Daten öffentlich.
