@@ -9,6 +9,8 @@ section{margin:2em auto;max-width:620px;background:white;padding:2em;border-radi
 <link rel="stylesheet" href="architecture.css">
 <script src="systems.js"></script>
 <script src="architecture.js"></script>
+<script src="silencia.js"></script>
+<script src="template.js"></script>
 <header><div><small>FRESENIUS MEDICAL CARE &nbsp;/&nbsp; SYSTEMS ENGINEERING</small><h1>Product portfolio</h1></div><nav><input type=search placeholder="Produkte suchen" aria-label="Produkte suchen" id=search><button onclick="picker.click()">Excel laden</button><input hidden type=file id=picker accept=".xlsx"></nav></header>
 <main id=app></main><footer><span>Unabhängiger Prototyp · KI-Illustrationen · Produktzuordnungen nach Vorlage, fachlich ungeprüft</span><a href="Produkte.xlsx" download>Excel herunterladen</a></footer><small id=statusLine role=status></small> <button hidden id=resume>Automatik aktivieren</button>
 <script>
@@ -48,8 +50,8 @@ function render(){
  if(!selected){cards();return}
  let [name,area,group,sub,note,code]=selected
  app.innerHTML='<p><a href="#">← Produktportfolio</a></p><section>'+picture(code)+'<h1>'+esc(name)+'</h1><p>'+esc([area,group,sub,note].filter(Boolean).join(' · '))+'</p><b>SoS-Architektur</b><div id="detail"></div></section>'
- if(!demo(name)||area!=='PD'||group!=='APD Cyclers'){$('detail').innerHTML='<p>Noch keine Systeme oder Interfaces hinterlegt.</p>';return}
- showSoS()
+ if(demo(name)&&area==='PD'&&group==='APD Cyclers'){showSilencia();return}
+ openTemplate(selected,$('detail'))
 }
 onhashchange=()=>{render();scrollTo(0,0)}
 let systemUrls = new Map()
@@ -103,7 +105,7 @@ function parse(buf){
         if(seen.has(key))throw Error('Doppelter Systemeintrag in Zeile '+row.getAttribute('r'))
         seen.add(key)
         const url=readLink(fields.D)
-        if(!url || !Object.hasOwn(systems,key))invalid++
+        if(!url || !/^[a-z0-9_-]+$/.test(key))invalid++
         else links.push([key,url])
       }
     }

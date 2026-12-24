@@ -1,0 +1,13 @@
+{
+  "product": "DEMO",
+  "systems": [
+    {"id":"a","name":"Beispielgerät","icon":"application"},
+    {"id":"b","name":"Beispielkarte","icon":"card"},
+    {"id":"c","name":"Beispielserver","icon":"server"}
+  ],
+  "interfaces": [
+    {"from":"a","to":"b","name":"Kartenschnittstelle","direction":"both","description":"Fiktives Beispiel für Lesen und Schreiben."},
+    {"from":"a","to":"c","name":"Statusmeldung","direction":"forward","description":"Fiktives Beispiel für eine Meldung an den Server."}
+  ],
+  "review": ["Alle Beispieldaten vor Verwendung ersetzen."]
+}

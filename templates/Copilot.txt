@@ -1,0 +1,10 @@
+Erstelle aus meiner freigegebenen Systembeschreibung für PRODUKTNAME eine einzelne JSON-Datei für den Product & Architecture Explorer. Verwende ausschließlich die Angaben meiner Quelle. Das folgende Beispiel zeigt nur die Struktur. Übernimm keine Beispieldaten.
+
+{"product":"PRODUKTNAME","systems":[{"id":"a","name":"Gerät","icon":"application"},{"id":"b","name":"Server","icon":"server"}],"interfaces":[{"from":"a","to":"b","name":"Status","direction":"forward","description":""}],"review":[]}
+
+Gib ausschließlich gültiges JSON aus. Kein Markdown, kein Code, keine Kommentare. product muss genau PRODUKTNAME lauten.
+Jedes System und jede Person einmal. ID mit Kleinbuchstaben beginnen, danach nur a-z, Ziffern, Bindestrich oder Unterstrich, maximal 40 Zeichen. Namen maximal 100 Zeichen. Erlaubte Icons sind application, server, laptop, patient, doctor, technician, team, card, reader, database, file, lock, gear, sync, chart, msa, logs. Wenn unklar, icon weglassen.
+Pro Verbindung genau ein Objekt. from und to sind vorhandene verschiedene IDs. direction ist forward für von from nach to, both für beidseitig oder unknown bei unklarer Richtung. Keine technischen Details oder Verbindungen erfinden. description enthält einen belegten Satz oder einen leeren String. Unklare Endpunkte als offene Frage unter review eintragen und die Verbindung auslassen. review ist eine Liste kurzer Texte. Keine URLs, keine Koordinaten und kein HTML ergänzen.
+Prüfe vor Ausgabe alle IDs, Endpunkte und Richtungen. Wenn keine Systeme erkennbar sind, gib {"product":"PRODUKTNAME","systems":[],"interfaces":[],"review":["Quelle ergänzen"]} zurück.
+
+Meine Quelle folgt hier.

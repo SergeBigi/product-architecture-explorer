@@ -156,3 +156,34 @@ body:has(.sos){padding:clamp(7px,1vw,20px)}
 }
 @keyframes return-pop{0%{box-shadow:0 0 0 .45em #3689d463;transform:scale(.965)}55%{transform:scale(1.02)}100%{box-shadow:0 0 0 .85em transparent;transform:none}}
 .port[data-if="2"] svg{width:1.55em;height:1.55em;margin-bottom:.15em}
+
+.model{max-width:950px;padding:clamp(12px,3vw,34px)}
+.model h1{overflow-wrap:anywhere}
+.model details{max-width:none;margin:20px auto 0;text-align:left;border-top:1px solid #dfeaf4;padding-top:16px}
+.model summary{background:#e5f1fb;text-align:center;list-style-position:inside}
+.model textarea{font:16px/1.5 ui-monospace,monospace;width:100%;padding:12px;border:1px solid #adc7d6;border-radius:12px}
+.model textarea[readonly]{background:#f6f9fc}
+.model code,.model dialog,.feedback{overflow-wrap:anywhere}
+.model button{min-height:44px;background:#edf5fc;color:#084b7c;padding:10px 14px}
+.model button:disabled{opacity:.42;cursor:default}
+.model .actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.model .preview,.model .save{background:#095892;color:white}
+.model aside{background:#fff5da;color:#634617;padding:14px;text-align:left}
+.model aside p{margin:5px 0 0}
+.model .branch,.edge{display:grid;align-items:center;grid-template-columns:1fr 2fr}
+.model .branch{padding:10px;margin:12px auto;border:1px solid #cedcea;border-radius:15px;background:#f6faff}
+.model .edge{grid-template-columns:1fr 1fr;padding:5px 0}
+.model .component,.model .connection{display:grid;justify-items:center;min-width:0;gap:6px;overflow-wrap:anywhere;font-size:clamp(12px,1.3vw,16px);text-decoration:none;padding:10px 4px;transition:transform .24s}
+.model .component{border:1px solid #7daac9;background:white;border-radius:10px;color:#0b365c}
+.model .component svg{width:clamp(30px,5vw,55px)}
+.model .connection{background:transparent}
+.connection b{font-size:23px}
+.model dialog{border:0;border-radius:22px;width:min(420px,90vw);text-align:left;color:#122d47;padding:24px}
+.model dialog::backdrop{background:#08234275}
+.model dialog button{float:right;border-radius:50%}
+.model dialog h2{margin-top:0}
+.model dialog p{white-space:pre-line}
+@media(prefers-reduced-motion:no-preference){
+ .model dialog[open]{animation:lift-in .3s ease-out}
+ .model .component:active,.model .connection:active{transform:scale(.94)}
+}

@@ -10,3 +10,6 @@ In Produkte.xlsx im Blatt Systeme ab Zeile 7 in Spalte D „External Link“ den
 Für die Nutzung am Desktop das gesamte ZIP entpacken und alle Dateien im gleichen Ordner belassen. Beim direkten Öffnen von index.html die Arbeitsmappe über „Excel laden“ auswählen. Die iOS-Dateivorschau kann JavaScript blockieren.
 
 Für automatisches Aktualisieren den Ordner auf einem Webserver bereitstellen. Auf GitHub Pages ist der Inhalt einschließlich aller Excel-Daten öffentlich.
+
+Weitere Produkte mit Copilot ergänzen
+Produkt öffnen, „Architektur mit Copilot ergänzen“ wählen, Prompt kopieren und die JSON-Antwort einfügen. Nach Prüfung JSON speichern und unter architectures/ ablegen. Details stehen in README.md.
