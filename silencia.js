@@ -95,7 +95,7 @@ function showSilencia(){
       <a href="#">‹ &nbsp;Produktportfolio</a>
       <div class="viewtools"><button id="minus" aria-label="Verkleinern">−</button><button id="fit">Übersicht</button><button id="plus" aria-label="Vergrößern">+</button></div>
     </div>
-    <div class="heading"><div><h2>System of Systems – Data at Rest Encryption</h2><div class="sub">Silencia PD Cycler &nbsp; | &nbsp; Operational Domain · as-operated &nbsp; | &nbsp; Offline Device</div></div>
+    <div class="heading"><div><h2>System of Systems – Data at Rest Encryption</h2><div class="sub">Silencia PD Cycler &nbsp; | &nbsp; Conceptual Architecture &nbsp; | &nbsp; Offline Device</div></div>
     <div class="seal">${icon('layers')}<div>SoS Architecture<small>Encryption | Key Management | Service | PMS</small></div></div></div>
     <div class="navigator" hidden><svg viewBox="0 0 1720 832" aria-hidden="true"></svg>
       <div><b>Ausschnitt wählen</b>Tippe auf die Karte oder verschiebe den blauen Rahmen.</div></div>
@@ -109,6 +109,6 @@ function showSilencia(){
     <div class="legend"><b>Legende</b><span>↔ Lesen / Schreiben</span><span>→ Datenfluss</span><span>${icon('redkey')} Öffentlicher Schlüssel</span><span>${icon('redlock')} Privater Schlüssel</span><span>${icon('greenkey')} Geräteschlüssel</span><span class="green">eMMC</span><span class="blue">Patient Card</span><span class="purple">SysLogs</span></div>
     <dialog id="info" aria-labelledby="iftitle"><form method="dialog"><button aria-label="Schließen" autofocus>×</button></form><small></small><h2 id="iftitle"></h2><strong></strong><p></p></dialog>
   </div>`
-  setupSAF()
+  enableDiagram(silenciaLinks,"SILENCIA")
 }
 
