@@ -41,8 +41,8 @@ Als Formatbeispiel enthält [SILENCIA.json](templates/SILENCIA.json) eine verein
 
 Das System of Interest ist der SILENCIA PD Cycler. Die drei Domänen folgen der bereitgestellten SAF-Kurzbeschreibung. Das Modell ist ein Entwurf, keine freigegebene Spezifikation und kein vollständiges SAF-Metamodell.
 
-- Operational zeigt Rollen, Einsatzumgebung und Nutzung.
+- Operational zeigt die interaktive SoS-Architektur, Rollen, Einsatzumgebung und Nutzung.
 - Conceptual formuliert Anforderungsvorschläge und offene Fragen.
 - Physical verbindet die Entwürfe mit den Systemen und Interfaces der vorhandenen SoS-Zeichnung.
 
-Wähle ein Thema, um den Zusammenhang über alle drei Ansichten zu verfolgen. OP, REQ und PHY mit derselben Nummer gehören zusammen. „Anzeigen“ springt zum zugehörigen Interface. Die Systemstruktur unterscheidet Cycler und Umfeld. In saf.js enthält safCases die verknüpften Entwürfe, safStructure die gemeinsame Struktur und safOwners die Zuständigkeiten je System-ID. Nicht bestätigte Zuordnungen bleiben leer. Rollen und externe Systeme sind keine Bestandteile des Cyclers. Die übrigen Produkte verwenden unverändert das Copilot-Template.
+Wähle ein Thema, um den Zusammenhang über alle drei Ansichten zu verfolgen. OP, REQ und PHY mit derselben Nummer gehören zusammen. „Im SoS anzeigen“ wechselt zur Operational Domain und springt zum zugehörigen Interface. Die Systemstruktur unterscheidet Cycler und Umfeld. In saf.js enthält safCases die verknüpften Entwürfe, safStructure die gemeinsame Struktur und safOwners die Zuständigkeiten je System-ID. Nicht bestätigte Zuordnungen bleiben leer. Rollen und externe Systeme sind keine Bestandteile des Cyclers. Die übrigen Produkte verwenden unverändert das Copilot-Template.

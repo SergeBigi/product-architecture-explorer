@@ -95,7 +95,7 @@ function showSilencia(){
       <a href="#">‹ &nbsp;Produktportfolio</a>
       <div class="viewtools"><button id="minus" aria-label="Verkleinern">−</button><button id="fit">Übersicht</button><button id="plus" aria-label="Vergrößern">+</button></div>
     </div>
-    <div class="heading"><div><h2>System of Systems – Data at Rest Encryption</h2><div class="sub">Silencia PD Cycler &nbsp; | &nbsp; Physical Domain · Entwurf &nbsp; | &nbsp; Offline Device</div></div>
+    <div class="heading"><div><h2>System of Systems – Data at Rest Encryption</h2><div class="sub">Silencia PD Cycler &nbsp; | &nbsp; Operational Domain · as-operated &nbsp; | &nbsp; Offline Device</div></div>
     <div class="seal">${icon('layers')}<div>SoS Architecture<small>Encryption | Key Management | Service | PMS</small></div></div></div>
     <div class="navigator" hidden><svg viewBox="0 0 1720 832" aria-hidden="true"></svg>
       <div><b>Ausschnitt wählen</b>Tippe auf die Karte oder verschiebe den blauen Rahmen.</div></div>
