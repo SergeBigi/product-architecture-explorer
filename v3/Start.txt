@@ -1,0 +1,46 @@
+Product & Architecture Explorer
+
+Lokal starten
+
+1. Die ZIP vollständig entpacken und index.html am Computer im Browser öffnen.
+2. „Excel verbinden“ wählen und Produkte.xlsx aus diesem Ordner öffnen.
+3. Auf ein Produktbild klicken. SILENCIA öffnet das interaktive Diagramm.
+   Für neue Produkte öffnet sich die Vorlage für die Systemarchitektur.
+
+Neues Produkt testen
+
+1. Ein PNG oder JPG in den Ordner „Product Images“ kopieren.
+   Zum Testen kannst du SILENCIA.png dort als Testgerät.png duplizieren.
+2. In Produkte.xlsx auf dem Blatt „Produkte“ die erste freie Zeile ergänzen.
+   In der mitgelieferten Version ist das Zeile 58.
+
+   B   Produkt       Testgerät
+   C   Bereich       PD
+   D   Gruppe        APD Cyclers
+   E   Untertitel    optional
+   F   Details       optional
+   G   Bild          Testgerät.png
+
+   Nur den exakten Dateinamen mit Endung eintragen. E und F können leer bleiben.
+3. Speichern und im Suchfeld „Testgerät“ eingeben. Bei aktiver Verbindung
+   erscheint die neue Zeile innerhalb von zehn Sekunden. Sonst die Datei
+   über „Excel verbinden“ erneut auswählen.
+4. Über das Bild öffnet sich die zweite Ebene. „Produktportfolio“ führt zurück.
+
+Beim nächsten Öffnen
+
+Verwende denselben Projektordner und dasselbe Browserprofil.
+Der Explorer merkt sich die Auswahl und die zuletzt eingelesenen Daten.
+Der Dateiname und der aktuelle Status stehen unten auf der Seite.
+
+Grüner Punkt    Die Datei wird im sichtbaren Tab automatisch aktualisiert.
+Gelber Punkt    Meldung unten prüfen. Bei Bedarf „Excel verbinden“ wählen,
+                um den Zugriff wieder zu erlauben oder die Datei neu einzulesen.
+
+„Verbindung vergessen“ löscht nur die im Browser gespeicherte Verbindung
+und den dazugehörigen Stand. Die Datei selbst bleibt unverändert.
+Für die Wiederherstellung muss der Browser lokale Daten speichern dürfen.
+
+Die iOS-Dateivorschau kann die Ausführung der App einschränken.
+Details zu Webserver, Systemlinks und Copilot stehen in README.md.
+

@@ -1,0 +1,249 @@
+{
+  "product": "SILENCIA",
+  "systems": [
+    {
+      "id": "developer",
+      "name": "SW Developer",
+      "icon": "application"
+    },
+    {
+      "id": "build",
+      "name": "CI / SW Build Toolchain",
+      "icon": "gear"
+    },
+    {
+      "id": "pki",
+      "name": "Ready Cypher",
+      "icon": "server"
+    },
+    {
+      "id": "ldm",
+      "name": "LDM",
+      "icon": "server"
+    },
+    {
+      "id": "image",
+      "name": "Cycler SW Image",
+      "icon": "file"
+    },
+    {
+      "id": "provision",
+      "name": "Protected Device Key Provisioning",
+      "icon": "lock"
+    },
+    {
+      "id": "patient",
+      "name": "Patient",
+      "icon": "patient"
+    },
+    {
+      "id": "hcp",
+      "name": "HCP",
+      "icon": "doctor"
+    },
+    {
+      "id": "silencia",
+      "name": "Offline PD Cycler / Silencia",
+      "icon": "application"
+    },
+    {
+      "id": "software",
+      "name": "Device Application / Cycler Software",
+      "icon": "application"
+    },
+    {
+      "id": "emmc",
+      "name": "Encrypted eMMC",
+      "icon": "database"
+    },
+    {
+      "id": "logs",
+      "name": "Encrypted SysLog Files",
+      "icon": "logs"
+    },
+    {
+      "id": "card",
+      "name": "Patient Card",
+      "icon": "card"
+    },
+    {
+      "id": "reader",
+      "name": "Patient Card Reader",
+      "icon": "reader"
+    },
+    {
+      "id": "msa",
+      "name": "MSA (POL / Kinexus)",
+      "icon": "msa"
+    },
+    {
+      "id": "technician",
+      "name": "Service Technician",
+      "icon": "team"
+    },
+    {
+      "id": "pc",
+      "name": "Service PC",
+      "icon": "laptop"
+    },
+    {
+      "id": "service",
+      "name": "Service Software",
+      "icon": "gear"
+    },
+    {
+      "id": "sync",
+      "name": "Sync Tool",
+      "icon": "sync"
+    },
+    {
+      "id": "complaint",
+      "name": "Complaint & Incident Management",
+      "icon": "chart"
+    },
+    {
+      "id": "pms",
+      "name": "Sustaining (PMS)",
+      "icon": "team"
+    }
+  ],
+  "interfaces": [
+    {
+      "from": "image",
+      "to": "software",
+      "name": "SW Installation I/F",
+      "description": "Flash / Update",
+      "direction": "forward"
+    },
+    {
+      "from": "pki",
+      "to": "emmc",
+      "name": "Key Management I/F",
+      "description": "DEK Provisioning",
+      "direction": "forward"
+    },
+    {
+      "from": "patient",
+      "to": "software",
+      "name": "UI I/F",
+      "description": "Password Entry",
+      "direction": "forward"
+    },
+    {
+      "from": "hcp",
+      "to": "software",
+      "name": "UI I/F",
+      "description": "Password Entry",
+      "direction": "forward"
+    },
+    {
+      "from": "software",
+      "to": "card",
+      "name": "Patient Card I/F",
+      "description": "Read / Write",
+      "direction": "both"
+    },
+    {
+      "from": "logs",
+      "to": "pc",
+      "name": "Ethernet Service I/F",
+      "description": "Encrypted SysLogs download",
+      "direction": "forward"
+    },
+    {
+      "from": "pki",
+      "to": "build",
+      "name": "Approved Public Keys",
+      "description": "Key Metadata",
+      "direction": "forward"
+    },
+    {
+      "from": "pki",
+      "to": "ldm",
+      "name": "Authorized key operation",
+      "description": "SysLog decryption",
+      "direction": "both"
+    },
+    {
+      "from": "software",
+      "to": "emmc",
+      "name": "eMMC access",
+      "description": "Read / Write",
+      "direction": "both"
+    },
+    {
+      "from": "software",
+      "to": "logs",
+      "name": "SysLog access",
+      "description": "Logging / Export",
+      "direction": "both"
+    },
+    {
+      "from": "card",
+      "to": "reader",
+      "name": "Card reader",
+      "description": "Read / Write",
+      "direction": "both"
+    },
+    {
+      "from": "reader",
+      "to": "msa",
+      "name": "MSA connection",
+      "description": "Read / Write",
+      "direction": "both"
+    },
+    {
+      "from": "service",
+      "to": "sync",
+      "name": "Sync Tool",
+      "description": "Transfer to LDM",
+      "direction": "both"
+    },
+    {
+      "from": "sync",
+      "to": "ldm",
+      "name": "SysLog upload",
+      "description": "Encrypted SysLogs",
+      "direction": "forward"
+    },
+    {
+      "from": "ldm",
+      "to": "complaint",
+      "name": "Incident review",
+      "description": "Log analysis",
+      "direction": "forward"
+    },
+    {
+      "from": "complaint",
+      "to": "pms",
+      "name": "PMS",
+      "description": "Complaint investigation",
+      "direction": "forward"
+    },
+    {
+      "from": "developer",
+      "to": "build",
+      "name": "Development",
+      "description": "Software build",
+      "direction": "forward"
+    },
+    {
+      "from": "build",
+      "to": "image",
+      "name": "Build output",
+      "description": "Signed image",
+      "direction": "forward"
+    },
+    {
+      "from": "technician",
+      "to": "pc",
+      "name": "Service access",
+      "description": "Device access",
+      "direction": "forward"
+    }
+  ],
+  "review": [
+    "Vereinfachte Referenz für das Datenformat. Keine freigegebene Spezifikation.",
+    "Gruppen und Systemgrenzen der individuellen Zeichnung sind im automatischen Layout nicht abgebildet."
+  ]
+}
