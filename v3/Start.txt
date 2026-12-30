@@ -1,46 +1,13 @@
-Product & Architecture Explorer
+# FME Product Explorer
 
-Lokal starten
+[Portfolio öffnen](https://sergebigi.github.io/product-architecture-explorer/v3/FME_ProductExplorer.html)
 
-1. Die ZIP vollständig entpacken und index.html am Computer im Browser öffnen.
-2. „Excel verbinden“ wählen und Produkte.xlsx aus diesem Ordner öffnen.
-3. Auf ein Produktbild klicken. SILENCIA öffnet das interaktive Diagramm.
-   Für neue Produkte öffnet sich die Vorlage für die Systemarchitektur.
+Entpacke das gesamte Projekt und öffne FME_ProductExplorer.html. In Safari auf dem iPhone die Webadresse nutzen. Die alte Adresse /v3/ wurde durch den vollständigen Dateinamen ersetzt.
 
-Neues Produkt testen
+Im Blatt Produkte ab Zeile 7 die bisherigen Spalten B bis G beibehalten. In H (Description) steht die Produktbeschreibung, in I (SoS View) ausschließlich der Dateiname aus dem Ordner SoS, etwa SILENCIA.png. Groß- und Kleinschreibung beachten. PNG, JPG und JPEG sind möglich. In J (SoS Link) die vollständige Webadresse als Text eintragen. Alle drei Felder sind optional.
 
-1. Ein PNG oder JPG in den Ordner „Product Images“ kopieren.
-   Zum Testen kannst du SILENCIA.png dort als Testgerät.png duplizieren.
-2. In Produkte.xlsx auf dem Blatt „Produkte“ die erste freie Zeile ergänzen.
-   In der mitgelieferten Version ist das Zeile 58.
+Das Popup zeigt nur vorhandene Inhalte. Tippe auf die Grafik oder den Text im Popup für die große Ansicht. Mit + und − zoomen, zum Verschieben wischen und mit × zurückkehren. Der Link öffnet sich separat.
 
-   B   Produkt       Testgerät
-   C   Bereich       PD
-   D   Gruppe        APD Cyclers
-   E   Untertitel    optional
-   F   Details       optional
-   G   Bild          Testgerät.png
+Auf dem Webserver Produkte.xlsx und den Ordner SoS gemeinsam aktualisieren. Über „Excel verbinden“ gewählte Kopien haben Vorrang. Mit „Verbindung vergessen“ wieder die Serverdatei verwenden. Lokal die Excel-Datei bei Bedarf erneut verbinden. Eine Excel-Auswahl überträgt keine Bilder. Bilder müssen neben der HTML-Datei im jeweiligen Unterordner liegen.
 
-   Nur den exakten Dateinamen mit Endung eintragen. E und F können leer bleiben.
-3. Speichern und im Suchfeld „Testgerät“ eingeben. Bei aktiver Verbindung
-   erscheint die neue Zeile innerhalb von zehn Sekunden. Sonst die Datei
-   über „Excel verbinden“ erneut auswählen.
-4. Über das Bild öffnet sich die zweite Ebene. „Produktportfolio“ führt zurück.
-
-Beim nächsten Öffnen
-
-Verwende denselben Projektordner und dasselbe Browserprofil.
-Der Explorer merkt sich die Auswahl und die zuletzt eingelesenen Daten.
-Der Dateiname und der aktuelle Status stehen unten auf der Seite.
-
-Grüner Punkt    Die Datei wird im sichtbaren Tab automatisch aktualisiert.
-Gelber Punkt    Meldung unten prüfen. Bei Bedarf „Excel verbinden“ wählen,
-                um den Zugriff wieder zu erlauben oder die Datei neu einzulesen.
-
-„Verbindung vergessen“ löscht nur die im Browser gespeicherte Verbindung
-und den dazugehörigen Stand. Die Datei selbst bleibt unverändert.
-Für die Wiederherstellung muss der Browser lokale Daten speichern dürfen.
-
-Die iOS-Dateivorschau kann die Ausführung der App einschränken.
-Details zu Webserver, Systemlinks und Copilot stehen in README.md.
-
+Das öffentliche GitHub-Projekt ist nur für freigegebene Inhalte vorgesehen.

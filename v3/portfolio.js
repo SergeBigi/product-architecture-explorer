@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id)
 const app = $('app'), search = $('search'), picker = $('picker')
 const statusLine = $('statusLine'), forget = $('forget'), connect = $('connect')
 let data = JSON.parse($('startData').textContent)
-let systemUrls = new Map()
+
 let query = ''
 const areas = {
   PD: ['Peritoneal dialysis', '#05689e'],
@@ -82,33 +82,94 @@ search.oninput = () => {
   else cards()
 }
 
-function render() {
-  const selected = data.find(row => '#' + id(row) === location.hash)
-  search.value = query
-  if (!selected) return cards()
-  const [name, area, group, sub, note, filename] = selected
-  if (name.toLowerCase() === 'silencia' && area === 'PD' && group === 'APD Cyclers') {
-    return showSilencia()
+const product=$('product'), viewer=$('viewer'), zoomImage=$('zoomImage')
+let active=''
+function render(){
+  const selected=data.find(row=>'#'+id(row)===location.hash)
+  search.value=query
+  if(!app.childElementCount || !selected) cards()
+  if(!selected){
+    active=''
+    viewer.close()
+    product.close()
+    return
   }
-  app.innerHTML = '<p><a href="#">← Produktportfolio</a></p><section>' + picture(filename) +
-    '<h1>' + esc(name) + '</h1><p>' + esc([area,group,sub,note].filter(Boolean).join(' · ')) +
-    '</p><b>SoS-Architektur</b><div id="detail"></div></section>'
-  openTemplate(selected, $('detail'))
+  if(active===JSON.stringify(selected)&&product.open)return
+  active=JSON.stringify(selected)
+  viewer.close()
+  const [name,,,,,,description='',filename='',link='']=selected
+  $('productName').textContent=name
+  $('description').textContent=description
+  $('description').hidden=!description
+  const anchor=$('external')
+  anchor.removeAttribute('href')
+  anchor.hidden=true
+  try{
+    const url=new URL(link)
+    if(['https:','http:'].includes(url.protocol)&&!url.username&&!url.password){
+      anchor.href=url.href
+      anchor.hidden=false
+    }
+  }catch{}
+  const preview=$('preview')
+  preview.hidden=true
+  preview.replaceChildren()
+  product.classList.remove('illustrated')
+  if(/^[^/\\:\x00-\x1f]+\.(png|jpe?g)$/i.test(filename)){
+    const image=new Image()
+    image.alt='SoS – '+name
+    image.onload=()=>{
+      if(preview.firstChild!==image)return
+      preview.hidden=false
+      product.classList.add('illustrated')
+    }
+    preview.append(image)
+    image.src='SoS/'+encodeURIComponent(filename)
+  }
+  if(!product.open)product.showModal()
+  product.scrollTop=0
 }
-
-window.onhashchange = () => { render(); scrollTo(0,0) }
-
-function readLink(raw){
-  if(!raw) return ''
-  try {
-    const url=new URL(raw,location.href)
-    if(url.protocol==='https:' && !url.username && !url.password) return raw
-    const base=new URL('./',location.href)
-    if(url.origin===base.origin && url.protocol===base.protocol && url.pathname.startsWith(base.pathname) &&
-      !raw.includes(':') && !raw.startsWith('//')) return raw
-  } catch {}
-  return ''
+function dismiss(){
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search)
+  active=''
+  product.close()
 }
+$('closeProduct').onclick=dismiss
+product.oncancel=e=>{e.preventDefault();dismiss()}
+product.onclick=e=>{
+  if(e.target.closest('a,#closeProduct'))return
+  const r=product.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return dismiss()
+  if($('preview').hidden||window.getSelection()?.toString())return
+  const img=$('preview').firstChild
+  zoomImage.width=img.naturalWidth
+  zoomImage.height=img.naturalHeight
+  zoomImage.src=img.src
+  zoomImage.alt=img.alt
+  viewer.showModal()
+  scale(innerWidth<600&&img.naturalWidth>img.naturalHeight?2:1)
+}
+let factor=1
+function scale(value){
+  const frame=$('frame')
+  const x=(frame.scrollLeft+frame.clientWidth/2)/frame.scrollWidth
+  const y=(frame.scrollTop+frame.clientHeight/2)/frame.scrollHeight
+  factor=Math.max(1,Math.min(8,value))
+  zoomImage.style.width=factor*100+'%'
+  zoomImage.style.height=factor===1?'100%':'auto'
+  zoomImage.style.minHeight='100%'
+  frame.scrollLeft=x*frame.scrollWidth-frame.clientWidth/2
+  frame.scrollTop=y*frame.scrollHeight-frame.clientHeight/2
+  $('scale').textContent=Math.round(100*factor)+' %'
+  $('out').disabled=factor===1
+  $('in').disabled=factor===8
+}
+$('out').onclick=()=>scale(factor/2)
+$('in').onclick=()=>scale(factor*2)
+$('scale').onclick=()=>scale(1)
+zoomImage.onclick=()=>scale(factor===1?2:1)
+$('closeViewer').onclick=()=>viewer.close()
+window.onhashchange=render
 
 function parse(buf){
   let size=0
@@ -120,8 +181,8 @@ function parse(buf){
   const tags=(e,t)=>Array.from(e.getElementsByTagNameNS('*',t))
   const xml=(path,t)=>tags(new DOMParser().parseFromString(fflate.strFromU8(files['xl/'+path+'.xml']),'application/xml'),t)
   const strings=files['xl/sharedStrings.xml']?xml('sharedStrings','si').map(s=>s.textContent):[]
-  const rows=[], links=[], seen=new Set()
-  let header=false,invalid=0
+  const rows=[], seen=new Set()
+  let header=false
   for(const sheet of ['worksheets/sheet1','worksheets/sheet2']){
     if(!files['xl/'+sheet+'.xml'])continue
     let type=''
@@ -133,32 +194,25 @@ function parse(buf){
       }
       if(!type){
         if(fields.B==='Produkt' && fields.G==='Bild'){header=true;type='products'}
-        else if(fields.B==='ID' && fields.D==='External Link')type='links'
+        
         continue
       }
       if(!fields.B)continue
       if(type==='products'){
-        const entry=[fields.B,fields.C||'Weitere',fields.D||'Systems',fields.E||'',fields.F||'',fields.G||'']
+        const entry=[fields.B,fields.C||'Weitere',fields.D||'Systems',fields.E||'',fields.F||'',fields.G||'',fields.H||'',fields.I||'',fields.J||'']
         const key=id(entry).toLowerCase()
         if(seen.has(key))throw Error('Doppelter Eintrag in Zeile '+row.getAttribute('r'))
         seen.add(key)
         rows.push(entry)
-      } else {
-        const key=fields.B
-        if(seen.has(key))throw Error('Doppelter Systemeintrag in Zeile '+row.getAttribute('r'))
-        seen.add(key)
-        const url=readLink(fields.D)
-        if(!url || !/^[a-z0-9_-]+$/.test(key))invalid++
-        else links.push([key,url])
       }
     }
   }
   if(!header)throw Error()
-  return {rows,links,invalid}
+  return {rows}
 }
 
 // A selected workbook takes priority over the adjacent server workbook.
-// Save only the two parsed views, never the entire workbook or unrelated sheets.
+// Save only the product rows, never the entire workbook or unrelated sheets.
 const server = 'Produkte.xlsx'
 const defaultSource = ['http:', 'https:'].includes(location.protocol) ? server : null
 let watchedSource = null, pendingGrant = null
@@ -179,7 +233,6 @@ function showStatus() {
   let message = watchedSource ? 'Aktualisierung alle 10 Sekunden.' :
     'Gespeicherter Stand. Für Änderungen „Excel verbinden“ wählen.'
   if (pendingGrant) message = 'Gespeicherter Stand. Mit „Excel verbinden“ den Lesezugriff erneut erlauben.'
-  if (current.payload.invalid) message += ' Ungültige Systemlinks wurden durch Platzhalter ersetzt.'
   if (storageMode === 'none') message = 'Speichern im Browser nicht möglich. Nach dem Neuladen neu verbinden.'
   if (storageMode === 'session') message += ' Nur für diesen Tab gespeichert.'
   if (watchedSource && current.selected && storageMode === 'snapshot') {
@@ -189,19 +242,12 @@ function showStatus() {
 }
 
 function restorePayload(payload) {
-  // Treat browser storage as input. Recheck link protocols before rendering.
-  if (!Array.isArray(payload?.rows) || !Array.isArray(payload.links) ||
-      !payload.rows.every(row => Array.isArray(row) && row.length === 6 &&
-        row.every(value => typeof value === 'string') && row[0])) throw Error('Speicherformat')
-  const links = payload.links.filter(link => Array.isArray(link) && link.length === 2 &&
-    typeof link[0] === 'string' && /^[a-z0-9_-]+$/.test(link[0]) &&
-    typeof link[1] === 'string' && readLink(link[1]))
-  return {rows: payload.rows, links, invalid: Number(payload.invalid || 0) + payload.links.length - links.length}
+  if(!Array.isArray(payload?.rows)||!payload.rows.every(row=>Array.isArray(row)&&[6,9].includes(row.length)&&row.every(v=>typeof v==='string')&&row[0]))throw Error('Speicherformat')
+  return {rows:payload.rows}
 }
 
 function display(record, interactive) {
   data = record.payload.rows
-  systemUrls = new Map(record.payload.links)
   current = record
   last = JSON.stringify(record.payload)
   if (interactive) {
@@ -338,7 +384,6 @@ forget.onclick = async () => {
     current = null
     storageMode = last = query = ''
     data = JSON.parse($('startData').textContent)
-    systemUrls.clear()
     if (location.hash) location.hash = ''
     render()
     if (!cleared) {
@@ -359,4 +404,3 @@ restore().finally(() => {
   setInterval(refresh, 10000)
   document.addEventListener('visibilitychange', refresh)
 })
-
